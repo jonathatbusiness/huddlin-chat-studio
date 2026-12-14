@@ -70,7 +70,7 @@ through contextual conversations and visual storytelling.
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/huddlin-chat-studio.git
+git clone https://github.com/jonathatbusiness/huddlin-chat-studio.git
 cd huddlin-chat-studio
 npm install
 ```
