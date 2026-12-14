@@ -2,6 +2,8 @@
 
 **Turn conversations into visual stories.**
 
+**Live demo:** https://huddlin-chat-studio.vercel.app/
+
 HuddLin is a visual conversation builder designed to transform
 fictional workplace dialogues into professional, shareable artwork.
 
