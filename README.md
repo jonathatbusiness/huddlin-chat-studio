@@ -1,75 +1,155 @@
-# React + TypeScript + Vite
+# HuddLin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Turn conversations into visual stories.**
 
-Currently, two official plugins are available:
+HuddLin is a visual conversation builder designed to transform
+fictional workplace dialogues into professional, shareable artwork.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Create realistic corporate chat mockups through an intuitive
+guided workflow, customize participants and project details,
+arrange conversations, and export high-resolution images.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Guided creation workflow** — A three-step wizard for project
+  configuration, conversation building, and artwork export.
+- **Custom participants** — Configure up to four participants
+  with names, professional roles, and personalized avatar colors.
+- **Project customization** — Define project names and choose
+  from a curated collection of project icons.
+- **Conversation builder** — Create, edit, and organize incoming
+  and outgoing messages.
+- **Drag-and-drop editing** — Reorder messages and change their
+  direction through an intuitive visual interface.
+- **Automatic timestamps** — Generate chronological timestamps
+  from a configurable starting date and time.
+- **Typing indicators** — Simulate a participant composing
+  a message.
+- **Adaptive layout** — Automatically adjust typography and
+  spacing according to available artwork capacity.
+- **Live capacity monitoring** — Identify layout constraints
+  before exporting.
+- **Responsive preview** — Review the complete artwork
+  without compromising its original resolution.
+- **High-resolution PNG export** — Download artwork at
+  exactly 1080 × 1080 pixels.
+- **Local draft persistence** — Resume your work without
+  requiring an account or external storage.
 
-## Expanding the ESLint configuration
+## Use Cases
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+HuddLin is designed for professionals who communicate ideas
+through contextual conversations and visual storytelling.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- LinkedIn and professional social media content
+- Business analysis scenarios
+- Corporate training materials
+- Instructional design
+- Business process demonstrations
+- Workplace communication examples
+- Educational content
+- Presentation illustrations
+- Professional portfolio case studies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technology Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Technology   | Purpose                           |
+| ------------ | --------------------------------- |
+| React        | Component-based user interface    |
+| TypeScript   | Type-safe application development |
+| Vite         | Development and build tooling     |
+| CSS Modules  | Modular component styling         |
+| Lucide React | Interface and project icons       |
+| dnd-kit      | Drag-and-drop interactions        |
+| SVG          | Vector-based artwork rendering    |
+| Canvas API   | High-resolution PNG generation    |
+| LocalStorage | Local draft persistence           |
 
+## Getting Started
+
+### Installation
+
+```bash
+git clone https://github.com/YOUR_USERNAME/huddlin-chat-studio.git
+cd huddlin-chat-studio
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+## How It Works
+
+### 1. Project & Participants
+
+Configure the project name, project icon, conversation date,
+starting time, and participants.
+
+### 2. Build Conversation
+
+Create the dialogue, arrange messages chronologically,
+define their direction, and optionally enable a typing indicator.
+
+The adaptive rendering engine monitors available artwork space
+and adjusts the layout within predefined readability thresholds.
+
+### 3. Preview & Export
+
+Review the final conversation artwork and download a
+high-resolution PNG image ready to share.
+
+## Architecture
+
+HuddLin follows a modular, feature-based architecture,
+separating conversation authoring, state management,
+layout calculation, artwork rendering, and image export.
+
+The application uses a shared SVG rendering pipeline to
+maintain visual consistency between the preview and the
+exported image.
+
+## Privacy
+
+HuddLin runs entirely in the browser.
+
+Conversation content and draft data are stored locally.
+No backend, authentication, or external processing
+service is required.
+
+## Responsible Use
+
+HuddLin is intended for fictional conversations,
+illustrative scenarios, educational materials, and
+creative visual storytelling.
+
+The application is not affiliated with Microsoft Teams
+or any other corporate communication platform.
+
+Generated artwork should not be presented as an authentic
+record of real conversations.
+
+## Author
+
+**Jonatha Teixeira**
+
+Built at the intersection of Business Analysis,
+User Experience, Visual Design, and Software Development.
+
+---
+
+**HuddLin — Turn conversations into visual stories.**

@@ -1,122 +1,27 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BrandIcon } from './components/ui/BrandIcon';
+import { StudioProvider } from './state/StudioProvider';
+import { useStudio } from './state/studioContext';
+import { ProjectStep } from './features/project/ProjectStep';
+import { ConversationStep } from './features/conversation/ConversationStep';
+import { PreviewStep } from './features/export/components/PreviewStep';
+import styles from './App.module.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const steps = ['Project & Participants', 'Build Conversation', 'Preview & Export'] as const;
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function Studio() {
+  const { state, dispatch } = useStudio();
+  function reset() { if (state.draft.project.name || state.draft.messages.length || state.draft.participants.some((p) => p.name || p.role)) { if (!window.confirm('Start a new project? This will replace your saved draft.')) return; } dispatch({ type: 'reset' }); }
+  return <div className={styles.app}>
+    <header className={styles.header}><div className={styles.brand}><div className={styles.mark}><BrandIcon /></div><div><strong>HuddLin</strong><span>Fictional chat artwork creator</span></div></div><div className={styles.headerRight}><span className={styles.saved}>● Draft saved locally</span><button type="button" className="secondary" onClick={reset}>New project</button></div></header>
+    <main className={styles.main}><div className={styles.intro}><p>Create fictional workspace conversations and turn them into square artwork.</p></div>
+      <nav className={styles.stepNav} aria-label="Wizard steps">
+        <button className={styles.navArrow} type="button" aria-label="Previous section" disabled={state.currentStep === 1} onClick={() => dispatch({ type: 'step', step: (state.currentStep - 1) as 1 | 2 | 3 })}><ChevronLeft /></button>
+        <div className={styles.steps}>{steps.map((label, index) => <button type="button" key={label} className={`${styles.step} ${state.currentStep === index + 1 ? styles.active : ''}`} aria-current={state.currentStep === index + 1 ? 'step' : undefined} onClick={() => dispatch({ type: 'step', step: (index + 1) as 1 | 2 | 3 })}><span>{String(index + 1).padStart(2, '0')}</span>{label}</button>)}</div>
+        <button className={styles.navArrow} type="button" aria-label="Next section" disabled={state.currentStep === 3} onClick={() => dispatch({ type: 'step', step: (state.currentStep + 1) as 1 | 2 | 3 })}><ChevronRight /></button>
+      </nav>
+      {state.currentStep === 1 ? <ProjectStep /> : state.currentStep === 2 ? <ConversationStep /> : <PreviewStep />}
+    </main>
+  </div>;
 }
-
-export default App
+export default function App() { return <StudioProvider><Studio /></StudioProvider>; }
